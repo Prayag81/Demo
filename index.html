@@ -1,133 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Simple Cake Animation</title>
+  <meta charset="UTF-8">
+  <title>Liquid Water Animation</title>
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: system-ui, sans-serif;
-}
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
 
-body {
-  height: 100vh;
-  background: #111;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-}
+    body {
+      touch-action: none;
+    }
 
-/* Container */
-.container {
-  position: relative;
-  width: 200px;
-  height: 200px;
-  text-align: center;
-}
+    #app {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
 
-/* Cake base */
-.cake-base {
-  position: absolute;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 140px;
-  height: 60px;
-  background: #d2691e;
-  border-radius: 12px;
-}
-
-/* Cake top */
-.cake-top {
-  position: absolute;
-  bottom: 90px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 120px;
-  height: 35px;
-  background: #f5deb3;
-  border-radius: 12px;
-}
-
-/* 🔥 Your cake (candle) animation */
-.cake {
-  background: #ffffff;
-  border-radius: 10px;
-  position: absolute;
-  width: 5px;
-  height: 35px;
-  left: 50%;
-  bottom: 125px;
-  transform: translateX(-50%) translateY(-300px);
-  backface-visibility: hidden;
-  animation: in 500ms 1.5s ease-out forwards;
-}
-
-/* Candle stripes */
-.cake::before,
-.cake::after {
-  background: rgba(255, 0, 0, 0.4);
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 2px;
-}
-
-.cake::before { top: 8px; }
-.cake::after { top: 18px; }
-
-/* Flame */
-.flame {
-  position: absolute;
-  bottom: 165px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 14px;
-  height: 20px;
-  background: radial-gradient(circle, #fff 0%, #ff9800 60%, transparent 70%);
-  border-radius: 50%;
-  animation: flicker 0.6s infinite alternate;
-}
-
-/* Animations */
-@keyframes in {
-  from {
-    transform: translateX(-50%) translateY(-300px);
-  }
-  to {
-    transform: translateX(-50%) translateY(0);
-  }
-}
-
-@keyframes flicker {
-  from { opacity: 1; }
-  to { opacity: 0.6; }
-}
-
-/* Text */
-h1 {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  font-size: 18px;
-  color: #ffb6c1;
-}
-</style>
+    #canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="container">
-  <div class="cake-top"></div>
-  <div class="cake-base"></div>
-  <div class="cake"></div>
-  <div class="flame"></div>
-  <h1>Happy Birthday 🎂</h1>
-</div>
+  <div id="app">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <script type="module">
+    // Licence CC BY-NC-SA 4.0
+    // Attribution — Kevin Levron (threejs-components)
+
+    import LiquidBackground from "https://cdn.jsdelivr.net/npm/threejs-components@0.0.27/build/backgrounds/liquid1.min.js";
+
+    const canvas = document.getElementById("canvas");
+
+    const app = LiquidBackground(canvas);
+
+    app.loadImage("https://assets.codepen.io/33787/liquid.webp");
+
+    app.liquidPlane.material.metalness = 0.75;
+    app.liquidPlane.material.roughness = 0.25;
+    app.liquidPlane.uniforms.displacementScale.value = 5;
+
+    app.setRain(false);
+  </script>
 
 </body>
 </html>
